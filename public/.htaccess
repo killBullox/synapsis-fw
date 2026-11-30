@@ -7,6 +7,10 @@
 <If "%{REQUEST_URI} == '/miramare'">
   DirectorySlash Off
 </If>
+# /ArchitettoGraziani (link dato all'architetto): stessa regola, niente redirect verso http e /ArchitettoGraziani/
+<If "%{REQUEST_URI} == '/ArchitettoGraziani'">
+  DirectorySlash Off
+</If>
 
 # UTF-8 default per file di testo
 AddDefaultCharset UTF-8
@@ -30,6 +34,7 @@ DirectoryIndex index.html index.htm index.php
   # /miramare senza slash servita direttamente (200, nessun redirect):
   # link e QR stampati nella relazione Villa Miramare puntano a questo indirizzo esatto
   RewriteRule ^miramare$ /miramare/index.html [L]
+  RewriteRule ^ArchitettoGraziani$ /ArchitettoGraziani/index.html [L]
 
   # Trailing slash per directory (Astro genera /privacy/index.html)
   RewriteCond %{REQUEST_FILENAME} !-f

@@ -1,0 +1,15 @@
+# Synapsis FW - presentazione Villa Miramare per l'Arch. Graziani (30/11/2026)
+# Protezione HTTP Basic Auth (Apache mod_auth_basic), credenziali in .htpasswd nella stessa cartella
+
+AuthType Basic
+AuthName "Synapsis FW - Villa Miramare"
+AuthUserFile "/web/htdocs/www.synapsisfw.it/home/ArchitettoGraziani/.htpasswd"
+Require valid-user
+
+<Files ".htpasswd">
+  Require all denied
+</Files>
+
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
