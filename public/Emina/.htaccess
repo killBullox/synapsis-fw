@@ -1,0 +1,4 @@
+# Synapsis FW - presentazione EMINA (22/12/2026): pagina non indicizzata
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
